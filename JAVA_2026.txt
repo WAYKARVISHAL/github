@@ -1,0 +1,366 @@
+1. Access Modifier [They control where a variable, method, or class can be accessed.]
+	1.public
+	2.private
+	3.protected
+	4 default
+	
+ Access Modifier	Same Class	Same Package	Subclass (Different Package)	Different Package
+		public		✅				✅				✅								✅
+		protected	✅				✅				✅								❌
+		default		✅				✅				❌								❌
+		private		✅				❌				❌								❌
+		
+		
+		
+
+2.IN JAVA 3 BASIC ELEMENT
+	Element	Description
+	Class	Blueprint/template for creating objects
+	Object	Instance of a class
+	Method	Function defined inside a class to perform a task
+
+
+		class Student {          // Class
+			
+			void display() {     // Method
+				System.out.println("Hello");
+			}
+
+			public static void main(String[] args) {
+				Student s = new Student();  // Object
+				s.display();
+			}
+		}
+
+==================================================================================================================================
+# IN JAVA THERE ARE 3 BASIC PROGRAMMING ELEMENT ARE THERE 
+
+1 Class
+	A Class is a blueprint or template used to create objects.
+	SYNTAX:<AccessModifier>class <classname>
+	
+	A class is a user-defined blueprint or template used to create objects. It contains data (variables) and behavior (methods).
+	
+	
+
+
+2 Interface
+	syntax: <accessModifier>interface<interfacename>
+	def:Interface is used when multiple classes should follow the same rule.
+	ex:
+		your college says : Every student must submit an assignment
+		That's rule
+		
+		but College does not say:
+			Use blue pen,use black pen ,use notebook, used printbook --- it only says submit assignment
+		That's is exactly an interface
+		
+	def: interface is also keyword 
+	
+	Interface = Rule Book
+
+
+
+3 ENUM :
+	syntax: <accessmodifer>enum<enumname>
+	enum (Enumeration) is a special type used to store a fixed set of constants
+	Instead of writing random values, you define a limited list of allowed values.4
+	ex: days of week
+	enum Day {
+    MONDAY,TUESDAY,WEDNESDAY,THURSDAY,FRIDAY,SATURDAY,SUNDAY }
+	
+	Enum Means fixed set of values.
+	An enum (enumeration) is a special data type in Java used to define a fixed set of named constants.
+	
+==================================================================================================================================	
+1.syntax:Syntax means the rules for writing code correctly in a programming language.
+		Just like English has grammar rules, Java has syntax rules.
+		
+		
+		
+		
+2 JRE: JAVA RUNTIME ENVIORMNET
+
+
+# Package :
+	package conssits of similor type of classes ,interface,enum and subpackages.
+	Just like folders are used to organize files in your computer, packages are used to organize Java classes.
+	
+	college
+   ├── Student.java
+   ├── Teacher.java
+   └── Course.java
+   
+   here collage is a package
+   
+# keyword: every java keyword start with a small letter.  
+	* In Java there are 50 keywords.
+   
+# Access Modifiers(who can used this)
+	Defination :Access modifier provide access Restriction which will be used to enhace the data security )
+	1.public
+	2.private
+	3.protected 
+	4.default
+	
+	Note: we can used only 2 Access modifiers for a java class,those are public and default.
+		
+	Syntax:
+		<accessModifier>class <ClassName>{
+			i can write 
+			//variable
+			//methods
+			//Blocks
+			//create Object
+		}
+		
+	1.private:
+		private means the member can accessed only inside the same class
+		class Student {
+
+			private int age = 20;
+
+			void display() {
+				System.out.println(age); // ✅ Allowed
+			}
+		}
+		class test{
+			Student s = new Student();
+			System.out.println(s.age); /// Not allowed
+		}
+		
+		defination:private is an access modifier that restricts the visibility of a class member (variable, method, or constructor) to the class in which it is declared.
+		
+		Access:
+			1.same class only
+		
+	2 Default:
+		When you don't write any access modifier, Java automatically considers it default.
+		class Student {
+
+			int age = 20;   // default access modifier
+		}
+		Default access modifier (package-private) allows access only within the same package.
+		  package college;
+
+			class Student {
+
+				int age = 20;
+			}
+			
+		  package teacher;
+			class test{
+				main(){
+				Student s = new Student();
+				System.out.println(s.age); 
+				}
+			}
+			
+		ACcesS:
+			1.same class
+			2.same package.
+			
+			
+			
+	
+	3 protected :
+		protected allows access within the same package and also to subclasses (child classes).
+		
+			Location	                  Can Access Protected Member?
+			Same Class						✅ Yes
+			Different Class, Same Package	✅ Yes
+			Child Class, Different Package	✅ Yes
+			Different Class, Different Package (Not Child)	❌ No
+			
+			
+	4 public :
+	A public member can be accessed from anywhere in the program.
+		Access:
+		- same class
+		- different class, same package
+		- differnt class, different package.
+		
+	
+	
+	
+# Main Method
+
+	- The main Method is entry point of a java program.
+	- When you run a Java program, JVM (Java Virtual Machine) first looks for the main() method and starts execution from there.
+	- syntax:
+		public static void main(String[] args) {}
+		
+	- defination:main() is the entry point of a Java application. JVM starts execution from the public static void main(String[] args) method.
+	
+
+	
+	how to run Java Program:
+	1.javac filename.java
+	2.java filename
+		ex:
+			javac classA.java
+			java classA
+	
+					
+==================================================================================================================================
+Lecture 3:
+# java Method :
+	it is used to write a business logic.(any kind of logic such as addittion,multiplication)
+	- A Method is a block of code that perform a specific task.
+	- A method is like a machine.
+		* u call the machine
+		* the machine perform some work.
+		* the machine give u a result.
+		
+	Syntax:
+		<AccessModifer><Return Type><MethodName>()
+		{
+			.....
+		}
+		
+	
+# Return Type
+	Return Type(4) ===> void + 8 primitive datatype + classes + Objects.
+	
+	# primitive datatype
+		int 
+		short
+		long
+		double
+		byte
+		char
+		boolean
+		
+		
+	# what is mena by void
+		it is a return type.void method means that method will not return anything.
+	
+Questions:
+1.how many methods we can write inside a class?
+	we can write any number of method inside a class
+2.when a method will be execute?
+	a method will be exeucted only if we are calling that method or if we are starting that method or if we  are invoiking a method.
+	
+3 how to call a method.
+	we need to call a method with the help of its respective class object.
+	
+4 how to create a object.
+	we need to create a object with the help of new keyword and we need to initialize that object with the help of constructor (constructor name will be same as class name)
+	
+	
+	
+		
+
+==================================================================================================================================
+Lecture 4: 
+
+# we need to perform two task for seeing the output of our java program.
+
+	1.compilation
+		The Java source file (.java) is converted into Bytecode (.class).
+		This is done by the Java Compiler (javac).
+		Converts source code (.java) into bytecode (.class).
+		
+		- java compiler is going to check whether we have writtin our java program according to the java langauge syntax or not.
+		- after successful compilation java compiler will generte a .class file 
+		- the generted .class file consist of bytecode instruction which are understandable only by the machine.
+		-The generated bytecode can be executed only by the JVM (Java Virtual Machine).
+		- javac filename.java (command for compilation)
+		
+	
+	2.Running [jvm]
+		The JVM executes the bytecode present in the .class file.
+		Converts source code (.java) into bytecode (.class).This is done using the java command.
+		JVM executes the bytecode and produces the output.
+		
+		- After successful compilation, a .class file will be generated.
+		- The generated .class file contains bytecode instructions.
+		- Bytecode cannot be executed directly by the operating system.
+		- To execute the bytecode, we use the JVM (Java Virtual Machine).
+		- Running is performed using the java command.
+		- When we execute the program, JVM loads the .class file into memory.
+		- JVM verifies whether the bytecode is valid or not.
+		- After successful verification, JVM starts executing the bytecode instructions one by one.
+		- JVM searches for the main() method because it is the entry point of a Java application.
+		- Execution starts from the first statement inside the main() method.
+		- JVM converts bytecode into machine-understandable instructions and sends them to the operating system.
+		- Finally, the output is displayed on the console.
+		
+		
+# JVM:
+	JVM (Java Virtual Machine) is a virtual runtime environment that executes Java bytecode and converts it into machine-understandable instructions.
+	
+	
+
+
+==================================================================================================================================
+Lecture 5:
+	
+# Java Class:
+	2 type of java class:
+	1.predefine class:
+		1.java predefind classe can start with a capital letter.
+		Already provided by Java.
+		Available in Java API.
+		We can directly use them in our programs.
+		EX:
+		String
+		Scanner
+		System
+		Math
+	
+	2.userdefined class:
+		1. java userdefined classes can start with both small letter and captical letters(higly recommended to start a java class name with capital letter).
+		Created by the programmer according to application requirements.
+		Not provided by Java.
+		
+		EX: class Student() : here studnet is userdefied class.
+		
+		
+# java method:
+	1.predefined method
+		Every predefind method always start with a small letter.
+		Methods already provided by Java.
+		We can directly use these methods in our program.
+		These methods are available in Java API classes.
+		No need to write their implementation.
+		ex:System.out.println("Hello");
+		here println() is a predefined method.
+		2.math.sqrt()== sqrt is a predefined method.
+		
+		length()
+		toUpperCase()
+		toLowerCase()
+		charAt()
+		substring()
+		equals()
+		equalsIgnoreCase()
+		contains()
+		trim()
+		
+		1.parameterized method():
+			A method that accepts arguments.
+			math.sqrt(2);
+			str.charAt(2);
+			
+		2.nonparameterized method():
+		A method that does not accept any arguments.
+		math.random();
+		str.length();
+			
+	2.userdefined method:
+	
+	Methods created by the programmer according to application requirements.
+	Not provided by Java.
+	Used to perform user-specific operations.
+		ex: void study(){}--- here study () is a userdefied method
+
+
+
+
+
+==================================================================================================================================
+
+
+
+==================================================================================================================================
